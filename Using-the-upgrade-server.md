@@ -88,3 +88,9 @@ If found, the following subdirectories are the prefered source of upgrade files.
 /var/npbackup_upgrade_server/dist/{platdorm}/{arch}/{current_version}/npbackup-cli.tar.gz
 /var/npbackup_upgrade_server/dist/{platdorm}/{arch}/{group}/npbackup-cli.tar.gz
 ```
+
+Note that if those directories exist but are empty, upgrade process will fail.
+
+## Disable the server
+
+Whenever you want to disable upgrade service but still keep track of connections, you may add an empty file called `DISABLED` in the server root, ie `/var/npbackup_upgrade_server/dist/DISABLED`.
