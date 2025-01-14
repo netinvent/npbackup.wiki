@@ -66,8 +66,9 @@ This way, every NPBackup client will download this file and compare with it's cu
 
 If an upgrade is needed, NPBackup will try to download it from `/download/{platform}/{arch}/{build_type}`  
 
-Current platforms are: `windows`, `linux`
-Current arches are `x64`, `x64-legacy`, `x86-legacy`, `arm-legacy` and `arm64-legacy`.
+Current platforms are: `windows`, `linux`  
+Current arches are `x64`, `x64-legacy`, `x86-legacy`, `arm-legacy` and `arm64-legacy`.  
+Build types are `gui`, `cli` and `viewer`.  
 
 Basically, if you want to update the current NPBackup client, you should have copy your new npbackup archives to the according locations 
 ```
@@ -77,3 +78,13 @@ Basically, if you want to update the current NPBackup client, you should have co
 
 Keep in mind that the `dist` directory and all it's content need to be readable (but not writable) by the `npbackup` user.
 
+## Host specific upgrades
+
+Sometimes, specific hosts, versions or client groups might need more specific upgrades.
+If found, the following subdirectories are the prefered source of upgrade files. `host_identity` and `group` are the values defined in the clients configuration file.
+
+```
+/var/npbackup_upgrade_server/dist/{platform}/{arch}/{host_identity}/npbackup-gui.tar.gz
+/var/npbackup_upgrade_server/dist/{platdorm}/{arch}/{current_version}/npbackup-cli.tar.gz
+/var/npbackup_upgrade_server/dist/{platdorm}/{arch}/{group}/npbackup-cli.tar.gz
+```
