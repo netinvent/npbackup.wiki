@@ -27,6 +27,8 @@ https://push.mydomain.tld/metrics/job/${BACKUP_JOB}
 
 The variable `${BACKUP_JOB}` is populated from the `prometheus` section of a repo or group, and defaults to the `${MACHINE_ID}` variable which comes from the `identity` section. Of course, you can override any of those variables with whatever you want.
 
+Note: Using https is out of the scope of this wiki. Usually, this is done by using a https proxy like Haproxy.
+
 ## Additional labels
 
 The configuration allows to add trivial labels to prometheus metrics.  
