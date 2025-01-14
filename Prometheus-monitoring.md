@@ -29,6 +29,28 @@ The variable `${BACKUP_JOB}` is populated from the `prometheus` section of a rep
 
 Note: Using https is out of the scope of this wiki. Usually, this is done by using a https proxy like Haproxy.
 
+## Produced metrics
+
+NPBackup parses restic output to create the following metrics when using backup function:
+- `restic_files{instance="",backup_job="",state="",action="backup"}`
+  - States: `new`, `changed`, `unmodified`, and `total`
+- 'restic_dirs{instance="",backup_job="",state="",action="backup"}`
+  - States: `new`, `changed`, `unmodified`
+- `restic_snasphot_size_bytes{instance="",backup_job="",action="backup",type="processed"}`
+- `restic_total_duration_seconds{instance="",backup_job="",action="backup"}`
+
+Additionally, NPBackup creates the following metrics itself for every run action:
+- `npbackup_exec_state{npversion="npbackup3.0.0-rc13-priv",instance="",backup_job="",action="",repo_name="",timestamp=""}`
+  - Metric value is the execution state
+     - 0: Ok
+     - 1: Warnings
+     - 2: Errros
+     - 3: Critical error 
+- `npbackup_exec_time{action="",repo_name="",timestamp=""}`
+  - Metric value the execution time in seconds
+
+Valid actions are `init`, `backup, `has_recent_snapshot`, `snapshots`, `stats`, `ls`, `find`, `restore`, `dump`, `check`, `recover`, `list`, `unlock`, `repair`, `forget`, `housekeeping`, `prune`, `raw`
+
 ## Additional labels
 
 The configuration allows to add trivial labels to prometheus metrics.  
