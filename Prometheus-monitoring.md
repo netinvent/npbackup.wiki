@@ -49,7 +49,7 @@ Additionally, NPBackup creates the following metrics itself for every run action
 - `npbackup_exec_time{action="",repo_name="",timestamp=""}`
   - Metric value the execution time in seconds
 
-Valid actions are `init`, `backup, `has_recent_snapshot`, `snapshots`, `stats`, `ls`, `find`, `restore`, `dump`, `check`, `recover`, `list`, `unlock`, `repair`, `forget`, `housekeeping`, `prune`, `raw`
+Valid actions are `init`, `backup`, `has_recent_snapshot`, `snapshots`, `stats`, `ls`, `find`, `restore`, `dump`, `check`, `recover`, `list`, `unlock`, `repair`, `forget`, `housekeeping`, `prune`, `raw`
 
 ## Additional labels
 
@@ -67,3 +67,7 @@ Will lead to the creation of metrics that look like:
 npbackup_exec_state{npversion="npbackup3.0.0-rc13-pub",instance="somehost",backup_job="somehost",host_type="hypervisor",backup_type="baremetal",action="upgrade",repo_name="default",timestamp="1736882285"} 0
 npbackup_exec_time{npversion="npbackup3.0.0-rc13-pub",instance="somehost",backup_job="somehost",host_type="hypervisor",backup_type="baremetal",action="snapshots",repo_name="default",timestamp="1736882285"} 0.0
 ```
+
+## Grafana Dashboard
+
+There is an example Grafana dashboard in `examples` directory, that has been tested with Grafana v10+.
