@@ -40,7 +40,7 @@ NPBackup parses restic output to create the following metrics when using backup 
 - `restic_total_duration_seconds{instance="",backup_job="",action="backup"}`
 
 Additionally, NPBackup creates the following metrics itself for every run action:
-- `npbackup_exec_state{npversion="npbackup3.0.0-rc13-priv",instance="",backup_job="",action="",repo_name="",timestamp=""}`
+- `npbackup_exec_state{npversion="npbackup3.0.0-rc13-pub",instance="",backup_job="",action="",repo_name="",timestamp=""}`
   - Metric value is the execution state
      - 0: Ok
      - 1: Warnings
