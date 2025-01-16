@@ -17,7 +17,7 @@ cd /tmp
 git clone https://github.com/netinvent/npbackup
 mkdir -p "${SERVER_ROOT}/dist"
 mkdir -p "${PYTHON_ROOT}"
-cp -R npbackup/upgrade_server -R "${SERVER_ROOT}"
+cp -R npbackup/upgrade_server/* "${SERVER_ROOT}/"
 python -m venv "${PYTHON_ROOT}/venv"
 "${PYTHON_ROOT}/venv/bin/python" -m pip install -r "${SERVER_ROOT}/upgrade_server/requirements.txt"
 ```
@@ -58,38 +58,40 @@ firewall-cmd --reload
 
 The upgrades are served from the `dist` dir, in our case `/var/npbackup_upgrade_server/dist` directory.  
 
-Basically, upgrade_server serves compressed versions of NPBackup, than can directly be downloaded from git releases. Those compressed files will contain a single directory, like `npbackup-gui` or `npbackup-cli` which contain all the files (.zip and .tar.gz files are supported)
-
+Basically, upgrade_server serves archives versions of NPBackup, than can directly be downloaded from git releases. Those compressed files will contain a single directory, like `npbackup-gui` or `npbackup-cli` which contain all the files (.zip and .tar.gz files are supported)
 
 When uploading new versions, you need to create a file in the data root called `VERSION` which should contain current NPBackup version, example `3.0.1`  
 This way, every NPBackup client will download this file and compare with it's current version in order to verify if an upgrade is needed.
 
-If an upgrade is needed, NPBackup will try to download it from `/download/{platform}/{arch}/{build_type}`  
+If an upgrade is needed, NPBackup will try to download it from `/download/{platform}/{arch}/{build_type}/{audience}`  
 
 Current platforms are: `windows`, `linux`  
 Current arches are `x64`, `x64-legacy`, `x86-legacy`, `arm-legacy` and `arm64-legacy`.  
 Build types are `gui`, `cli` and `viewer`.  
+Audiences are: `public`, `private`. 
 
 Basically, if you want to update the current NPBackup client, you should have copy your new npbackup archives to the according locations 
 ```
-/var/npbackup_upgrade_server/dist/linux/x64/npbackup-cli.tar.gz
-/var/npbackup_upgrade_server/dist/windows/x64/npbackup-gui.zip
+/var/npbackup_upgrade_serfver/dist/VERSION
+/var/npbackup_upgrade_server/dist/npbackup-linux-x64-cli-public.tar.gz
+/var/npbackup_upgrade_server/dist/npbackup-windows-x64-gui-public.zip
 ```
 
 Keep in mind that the `dist` directory and all it's content need to be readable (but not writable) by the `npbackup` user.
 
-## Host specific upgrades
+## Overrides (Host specific upgrades)
 
-Sometimes, specific hosts, versions or client groups might need more specific upgrades.
-If found, the following subdirectories are the prefered source of upgrade files. `host_identity` and `group` are the values defined in the clients configuration file.
+Sometimes, specific hosts, client versions or client groups might need targeted upgrades.  
+If found, the following subdirectories will be the prefered source of upgrade files, and will be searched in that order:
 
 ```
-/var/npbackup_upgrade_server/dist/{platform}/{arch}/{host_identity}/npbackup-gui.tar.gz
-/var/npbackup_upgrade_server/dist/{platdorm}/{arch}/{current_version}/npbackup-cli.tar.gz
-/var/npbackup_upgrade_server/dist/{platdorm}/{arch}/{group}/npbackup-cli.tar.gz
+/var/npbackup_upgrade_server/dist/{host_identity}/npbackup-linux-x64-gui-public.tar.gz
+/var/npbackup_upgrade_server/dist/{current_version}/npbackup-linux-x64-viewer-public.tar.gz
+/var/npbackup_upgrade_server/dist/{group}/npbackup-windows-x64-cli-public.zip
 ```
 
-Note that if those directories exist but are empty, upgrade process will fail.
+Note that if those directories exist but are empty, upgrade process will fail.  
+Also note that a `VERSION` file must exist in the same subdirectory as the upgrade archive.
 
 ## Disable the server
 
