@@ -19,7 +19,7 @@ mkdir -p "${SERVER_ROOT}/dist"
 mkdir -p "${PYTHON_ROOT}"
 cp -R npbackup/upgrade_server/* "${SERVER_ROOT}/"
 python -m venv "${PYTHON_ROOT}/venv"
-"${PYTHON_ROOT}/venv/bin/python" -m pip install -r "${SERVER_ROOT}/upgrade_server/requirements.txt"
+"${PYTHON_ROOT}/venv/bin/python" -m pip install -r "${SERVER_ROOT}/requirements.txt"
 ```
 $
 Once you're done, setup the upgrade_server conf file
