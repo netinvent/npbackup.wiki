@@ -1,0 +1,15 @@
+## NPBackup envrionment variables
+
+### NPBackup creates the following environment variables that can be used by pre/post scripts or in additional parameters commands:
+
+- `NPBACKUP_BACKEND_BINARY`: Path to current backend executable (usually restic)
+- `NPBACKUP_UPGRADE_STATE`: Shows if an inplace upgrade request succeed or failed
+
+### NPBackup accepts the following settings as environment variables:
+
+- `NPBACKUP_KEY_LOCATION`: Alternative AES encryption key file path
+- `NPBACKUP_KEY_COMMAND`: Alternative AES encryption key returned by command
+- `RESTIC_REPOSITORY`: Only used in viewer mode, can be set to autoload a repository
+- `RESTIC_PASSWORD`: Only used in viewer mode, can be set to autoload a repository
+- `_NPBACKUP_ALLOW_AUTOUPGRADE_DEBUG`: Don't actually execute autoupgrade command, just log the command. Also allow non binary distribution inplace upgrades
+- `NPBACKUP_LOCALE`: Change default language, accepts RFC1766 locales. Currently supported are 'fr_FR' and 'en_US'
