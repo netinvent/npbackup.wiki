@@ -13,3 +13,7 @@
 - `RESTIC_PASSWORD`: Only used in viewer mode, can be set to autoload a repository
 - `_NPBACKUP_ALLOW_AUTOUPGRADE_DEBUG`: Don't actually execute autoupgrade command, just log the command. Also allow non binary distribution inplace upgrades
 - `NPBACKUP_LOCALE`: Change default language, accepts RFC1766 locales. Currently supported are 'fr_FR' and 'en_US'
+- `GOMAXPROCS`: Maximum of cores to use for restic backend, defaults to:
+   - (cpu count -1) for any cpu count between 2 and 4
+   - (cpu count -2) for any cpu count over 4
+
