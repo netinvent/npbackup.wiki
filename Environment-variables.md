@@ -1,4 +1,4 @@
-## NPBackup envrionment variables
+## NPBackup envrionment variables usage
 
 ### NPBackup creates the following environment variables that can be used by pre/post scripts or in additional parameters commands:
 
@@ -17,3 +17,6 @@
    - (cpu count -1) for any cpu count between 2 and 4
    - (cpu count -2) for any cpu count over 4
 
+### Encrypted environment variables, # NPF-SEC-00013
+
+Please note that encrypted environment variables, `RESTIC_REPOSITORY` and `RESTIC_PASSWORD` variables are not accessible by scripts or additional parameters, since they are secure.
