@@ -16,6 +16,7 @@
 - `GOMAXPROCS`: Maximum of cores to use for restic backend, defaults to:
    - (cpu count -1) for any cpu count between 2 and 4
    - (cpu count -2) for any cpu count over 4
+- `NPBACKUP_MANAGER_PASSWORD`: Allows to show sensible data with `--show-config` when set with the right password
 
 ### Encrypted environment variables, # NPF-SEC-00013
 
