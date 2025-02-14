@@ -1,3 +1,6 @@
+## GUI limitations
+- When loading the GUI app under windows, we need to load then hide the console in order to be able to capture stdout for upgrades. This delays the GUI start a little.
+
 ## Legacy limitations
 
 When using windows-x86-legacy builds, there are two limitations that cannot be solved easily:
