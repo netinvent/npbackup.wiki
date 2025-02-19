@@ -35,7 +35,20 @@ On windows
 venv\scripts\python -m pip install -r npbackup\requirements.txt
 ```
 
-4. Run NPBackup
+4. Install restic binaries
+
+Once in your environment, you can install restic binaries with the following command:
+
+On Linux
+```
+venv/bin/python.exe RESTIC_SOURCE_FILES/update_restic.py
+```
+On Windows
+```
+venv\Scripts\python.exe RESTIC_SOURCE_FILES\update_restic.py
+```
+
+5. Run NPBackup
 
 On Linux
 ```
