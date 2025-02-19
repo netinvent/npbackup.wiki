@@ -54,7 +54,7 @@ On Linux
 ```
 venv/bin/python bin/npbackup-gui
 ```
-On Linux
+On Windows
 ```
 venv\scripts\python bin\npbackup-gui
 ```
