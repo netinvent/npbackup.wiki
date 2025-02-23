@@ -4,6 +4,7 @@
 
 ## GUI limitations
 - When loading the GUI app under windows, we need to load then hide the console in order to be able to capture stdout for upgrades. This delays the GUI start a little.
+- Closing the GUI via CTRL+C will trigger an error because of the GUI framework. A patch has been submitted at https://github.com/spyoungtech/FreeSimpleGUI/pull/51
 
 ## Legacy limitations
 
