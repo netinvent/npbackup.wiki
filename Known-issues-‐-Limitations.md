@@ -1,3 +1,7 @@
+## General limitations
+- As of version 3.0.0, failed forget operations will appear as successful, since the backup backend reports them that way. An issue is opened at https://github.com/restic/restic/issues/5254
+- Cloud files exclusions work on regex basis which isn't optimal and might fail under certain linguistic scanarios. A patch has been pulled (and sponsored a bit by NetInvent) at https://github.com/restic/restic/pull/4990 and shall be added to next restic version
+
 ## GUI limitations
 - When loading the GUI app under windows, we need to load then hide the console in order to be able to capture stdout for upgrades. This delays the GUI start a little.
 
