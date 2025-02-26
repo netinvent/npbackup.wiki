@@ -156,6 +156,14 @@ chroot /chroots/stretch-arm64 qemu-aarch64-static /bin/bash
 
 Once you're in the chroot, install and compile as for any other linux platform.
 
+## Branding
+
+You'll find all images and icons in the `resources` directory. Feel free to update those files. Once updated, you must run `update_custom_resources.py` to regenerate the `customization.py` file corresponding entries.  
+The file `customization.py` also contains OEM strings that can be safely changed.  
+The branding allows you to change the visible program name in the GUI via `SHORT_PROGRAM_NAME` variable.  
+
+You may modify all strings below the line stating that you're allowed to do so. Please don't change the author, copyright, program name and license.
+
 ## Troubleshooting
 
 We maintain a special 32 bit binary for Windows 7 which allows to backup those old machines until they get replaced.
