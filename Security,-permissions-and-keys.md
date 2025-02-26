@@ -1,18 +1,17 @@
 ## Security and permissions
 
 NPBackup security model is a zero trust model:
-- the client doesn't trust the server which cannot read the backup contents
-- the server should not trust the client which maybe used to delete all backups
+1. the client doesn't trust the server which should not be able to read the backup contents
+2. the server should not trust the client which maybe used to delete all backups
 
-By design, repository URI and repository passwords (as well as any other sensible information) are encrypted in the configuration file.
-
-While it is really advisable to use a write only target (like `rest-server` with `--append-only` option or an S3 server with specific IAM/ILM rules), NPBackup assumes that the Backup client might be highjacked, or that a end-user shouldn't be able to restore files.
-
-In order to achieve the above constricts, NPBackup implements an optional password & permission system.  
+Using an encryption password, the client only sends encrypted data to the server, so point 1 is observed.  
+The client encrypts all sensible data in the configuration files, and restricts actions via a permission system, in order to achieve point 2.  
+Still, the client could be highjacked, so it's advisable to use a write only target as server (like `rest-server --append-only` or an S3 server with specific IAM / ILM rules).
 
 ## Manager Password
 
-In order to protect the encrypted data, it is advised to set a manager password.  
+By default, NPBackup protects the encrypted data via an AES password
+In order to enforce that protection, it is advised to set a manager password.  
 In the GUI, use the configuration interface, in the destination tab, and use `set permissions`.  
 This will allow you to choose between 4 permission levels, and provide a password.  
 ![{7506155E-CAA2-4E0D-8839-E4710055844D}](https://github.com/user-attachments/assets/bfa2ef58-b110-401e-8bcf-f795f7d35bfb)
@@ -28,10 +27,11 @@ The configuration file should never be world readable, as one could change the b
 
 ## Permissions
 
-Only when the manager password is set will the permissions be enforced. Existing permissions are:
+Only when the manager password is set will the permissions be enforced. Permissions are:
 - full: Set by default, allows all including destructive operations
 - restore: Allows everything backup does plus restore, check and dump operations
-- backup: Allows, backup and snapshot/object listing operations
+- restore_only: Allows only restoring backups, but not creating ones
+- backup: Allows, backup, snapshot/object listing operations and repo unlocking
 
 ## CLI instructions
 
