@@ -12,7 +12,7 @@ The default schedule should be somewhere around 15 minutes.
 
 You can use `npbackup-cli --list` or the GUI to list backups.
 
-The GUI allows an end user to check current backups & restore files.rom backups:
+The GUI allows an end user to check current backups & restore files from backups:
 
 The YAML configuration file encrypts sensitive data so the end user doesn't have to know repository URI or password.
 
