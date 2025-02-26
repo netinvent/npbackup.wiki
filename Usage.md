@@ -15,3 +15,27 @@ You can use `npbackup-cli --list` or the GUI to list backups.
 The GUI allows an end user to check current backups & restore files.rom backups:
 
 The YAML configuration file encrypts sensitive data so the end user doesn't have to know repository URI or password.
+
+## CLI Usage
+
+`npbackup-cli` has all the functions the GUI has, and can run on any headless server.  
+It also has a `--json` parameter which guarantees parseable output.
+
+CLI usage requires at minimum a configuration file, and an operation. Example, listing of all available backups:
+
+```
+npbackup-cli -c /path/to/npbackup.conf --snapshots
+```
+Please see `npbackup-cli --help` for a full set of functions.
+
+
+You may run operations on multiple repositories, or repositories groups by specifying parameter `--repo-group` or `--repo-name`.  
+`--repo-name` allows to specify one or multiple comma separated repo names, also allows special `__all__` argument which selects all repositories.
+`--repo-group` allows to specify one or multiple comme separated repo group names, also allows special `__all__` argument which selects all groups.
+
+Multi-repo example:
+```
+npbackup-cli --housekeeping --repo-group default_group
+```
+
+`npbackup-gui` can also act as cli if run with `--run-as-cli` parameter, allowing to use a single executable as GUI and scheduled tasks.
