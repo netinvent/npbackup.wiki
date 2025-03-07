@@ -21,7 +21,7 @@ cp -R npbackup/upgrade_server/* "${SERVER_ROOT}/"
 python -m venv "${PYTHON_ROOT}/venv"
 "${PYTHON_ROOT}/venv/bin/python" -m pip install -r "${SERVER_ROOT}/requirements.txt"
 ```
-$
+
 Once you're done, setup the upgrade_server conf file
 ```sh
 cp /tmp/npbackup/examples/upgrade_server/npbackup_upgrade_server.conf.dist /etc/npbackup_upgrade_server.conf
