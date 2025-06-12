@@ -49,7 +49,7 @@ Additionally, NPBackup creates the following metrics itself for every run action
 - `npbackup_exec_time{action="",repo_name="",timestamp=""}`
   - Metric value the execution time in seconds
 
-Valid actions are `init`, `backup`, `has_recent_snapshot`, `snapshots`, `stats`, `ls`, `find`, `restore`, `dump`, `check`, `recover`, `list`, `unlock`, `repair`, `forget`, `housekeeping`, `prune`, `raw`
+Valid actions are `init`, `backup`, `has_recent_snapshot`, `snapshots`, `stats`, `ls`, `find`, `restore`, `dump`, `check`, `recover`, `list`, `unlock`, `repair`, `forget`, `housekeeping`, `prune`, `raw`, and `upgrade`
 
 ## Additional labels
 
