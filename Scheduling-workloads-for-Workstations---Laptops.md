@@ -13,5 +13,6 @@ User habits vary with work hours, remote work schedules and other factors, so th
 Having a variable schedule has the advantage to run whenever a computer is used.
 In order to achieve a variable schedule, NPBackup can be scheduled to run every 15 minutes, and will check whether a recent backup exists. If none exists, a backup is initiated.
 The notion of "recent" backup is configurable, and defaults to a day.
+In order to avoid all NPBackup clients to launch backups as that there is no recent backups on a monday morning, there is a setting that can inject a random delay between the backup decision and the actual backup, which defaults to 200 seconds.
 
 
