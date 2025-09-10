@@ -46,6 +46,10 @@ Example:
   - Intel: `/usr/local/bin/python3 -m pip install nuitka`
   - ARM: `/opt/homebrew/bin/python3 -m pip install nuitka`
 
+Once your Python build environment is setup, you'll need to download the c++ compiler from your system.  
+- On Windows: You may download and install Visual C++ compiler, or use Nuitka which will fetch mingw-gcc, but bear in mind that Visual C++ compiler is a better option if you want to avoid antivirus detection.
+- On Linux: You'll need to install patchelf via `apt/dnf/yum install patchelf`. You also need to install a c++ compiler and python headers. Depending on your distro, this would be `apt/dnf/yum install gcc-c++ python-devel`
+
 ## Backup backend
 
 NPBackup relies on the excellent [restic](https://restic.net) backup program.  
