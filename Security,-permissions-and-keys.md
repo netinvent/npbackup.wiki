@@ -62,6 +62,9 @@ If you don't want to compile your own NPBackup executables, you can generate a k
 npbackup-cli --create-key=npbackup.key
 ```
 
-This file can later be used by NPBackup by defining one of the following environment variable in the shell you use to run NPBackup:
-- `NPBACKUP_KEY_LOCATION` is used to specify thre path to the key file, example `export NPBACKUP_KEY_LOCATION=/path/yo/your/npbackup.key`
+The key file can later be used by NPBackup by defining one of the following environment variable in the shell you use to run NPBackup:
+- `NPBACKUP_KEY_LOCATION` is used to specify the path to the key file, example `export NPBACKUP_KEY_LOCATION=/path/yo/your/npbackup.key`
 - `NPBACKUP_KEY_COMMAND` is used if you want to use a command that outputs the key to stdout (ie a password manager binary).
+
+> [!TIP]
+> Please note tat the above environment variables refer to shell environment variables and not those set by NPBackup itself.
