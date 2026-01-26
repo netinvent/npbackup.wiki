@@ -67,4 +67,4 @@ The key file can later be used by NPBackup by defining one of the following envi
 - `NPBACKUP_KEY_COMMAND` is used if you want to use a command that outputs the key to stdout (ie a password manager binary).
 
 > [!TIP]
-> Please note tat the above environment variables refer to shell environment variables and not those set by NPBackup itself.
+> Please note that the above environment variables refer to shell environment variables and not those set by NPBackup itself.
