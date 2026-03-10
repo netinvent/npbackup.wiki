@@ -32,12 +32,13 @@ Note: Using https is out of the scope of this wiki. Usually, this is done by usi
 ## Produced metrics
 
 NPBackup parses restic output to create the following metrics when using backup function:
-- `restic_files{instance="",backup_job="",state="",action="backup"}`
+- `restic_files{instance="",backup_job="",state="",action="backup"}`: Number of files added, changed or unmodified
   - States: `new`, `changed`, `unmodified`, and `total`
-- 'restic_dirs{instance="",backup_job="",state="",action="backup"}`
+- 'restic_dirs{instance="",backup_job="",state="",action="backup"}`: Number of directories added, changed or unmodified
   - States: `new`, `changed`, `unmodified`
-- `restic_snasphot_size_bytes{instance="",backup_job="",action="backup",type="processed"}`
-- `restic_total_duration_seconds{instance="",backup_job="",action="backup"}`
+- `restic_snasphot_size_bytes{instance="",backup_job="",action="backup",type="processed"}`: Total data volume in bytes
+- `restic_total_duration_seconds{instance="",backup_job="",action="backup"}`: Backup duration in seconds
+- `restic_data_added{instance="",backup_job="",action="backup"}`: Data volume added in bytes
 
 Additionally, NPBackup creates the following metrics itself for every run action:
 - `npbackup_exec_state{npversion="npbackup3.0.0-rc13-pub",instance="",backup_job="",action="",repo_name="",timestamp=""}`
@@ -56,16 +57,22 @@ Valid actions are `init`, `backup`, `has_recent_snapshot`, `snapshots`, `stats`,
 The configuration allows to add trivial labels to prometheus metrics.  
 The following example:
 ```
+repos:
+  default:
+    monitoring:
+        backup_job: myjob
+        instance: ${MACHINE_ID}
+        group: ${MACHINE_GROUP}
+        additional_labels:
+        - host_type: hypervisor
+        - backup_type: baremetal
 global_prometheus:
-  metrics: true
-  additional_labels:
-    host_type: hypervisor
-    backup_type: baremetal
+  enabled: true
 ```
 Will lead to the creation of metrics that look like:
 ```
-npbackup_exec_state{npversion="npbackup3.0.0-rc13-pub",instance="somehost",backup_job="somehost",host_type="hypervisor",backup_type="baremetal",action="upgrade",repo_name="default",timestamp="1736882285"} 0
-npbackup_exec_time{npversion="npbackup3.0.0-rc13-pub",instance="somehost",backup_job="somehost",host_type="hypervisor",backup_type="baremetal",action="snapshots",repo_name="default",timestamp="1736882285"} 0.0
+npbackup_exec_state{npversion="npbackup3.0.0-rc13-pub",instance="somehost",backup_job="myjob",host_type="hypervisor",backup_type="baremetal",action="upgrade",repo_name="default",timestamp="1736882285"} 0
+npbackup_exec_time{npversion="npbackup3.0.0-rc13-pub",instance="somehost",backup_job="myjob",host_type="hypervisor",backup_type="baremetal",action="snapshots",repo_name="default",timestamp="1736882285"} 0.0
 ```
 
 ## Grafana Dashboard
