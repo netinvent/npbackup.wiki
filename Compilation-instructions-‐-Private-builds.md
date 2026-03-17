@@ -4,7 +4,7 @@ This document explains how to compile NPBackup from scratch, including setting u
 
 ## Requirements
 
-NPBackup will need a working Python 3.7+ interpreter, which is out of scope of this document.  
+NPBackup will need a working Python 3.8+ interpreter, which is out of scope of this document.  
 - On Windows, you should download and install python from [Python official website](https://www.python.org)
 - On Linux, you should probably install python using your distribution's package manager, ex `yum install python3` or `apt install python`
 - On macOS, you should probably use [brew](https://brew.sh) to install python, `brew install python3`
@@ -48,7 +48,7 @@ Example:
 
 Once your Python build environment is setup, you'll need to download the c++ compiler from your system.  
 - On Windows: You may download and install Visual C++ compiler, or use Nuitka which will fetch mingw-gcc, but bear in mind that Visual C++ compiler is a better option if you want to avoid antivirus detection.
-- On Linux: You'll need to install patchelf via `apt/dnf/yum install patchelf`. You also need to install a c++ compiler and python headers. Depending on your distro, this would be `apt/dnf/yum install gcc-c++ python-devel`
+- On Linux: You'll need to install patchelf via `apt/dnf/yum install patchelf`. You also need to install a c++ compiler, python and openssl (for sslpsk3) headers. Depending on your distro, this would be `apt/dnf/yum install gcc-c++ python-devel openssl-devel`
 
 ## Backup backend
 
