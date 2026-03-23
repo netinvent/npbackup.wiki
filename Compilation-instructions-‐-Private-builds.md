@@ -24,6 +24,11 @@ For the rest of this manual, we'll assume the you use:
     - Intel: `/usr/local/bin/python3`
     - ARM: `/opt/homebrew/bin/python3`
 
+In order to be able to compile, you'll need to download the c++ compiler from your system.  
+- On Windows: You may download and install Visual C++ compiler, or use Nuitka which will fetch mingw-gcc, but bear in mind that Visual C++ compiler is a better option if you want to avoid antivirus detection.
+Please note that Zabbix PSK support relies on sslpsk3 if you're using Python < 3.13. While there are pre-built binaries for 64-bit windows, it's quite a problem to build sslpsk3 for Win32. You will need to download and install OpenSSL corresponding to your bitness. Note that you should install your openssl into `C:\OpenSSL-Win32` and setup paths for openssl (eg `set LIB=C:\OpenSSL-win32\lib;%LIB%` and `set INCLUDE=C:\OpenSSL-win32\include;%INCLUDE%`). Even with those settings, compilation may fail.
+- On Linux: You'll need to install patchelf via `apt/dnf/yum install patchelf`. You also need to install a c++ compiler, python and openssl (for sslpsk3) headers. Depending on your distro, this would be `apt/dnf/yum install gcc-c++ python-devel openssl-devel`
+
 You may also use a python virtual environment (venv) to have a python "sub interpreter", but this is out of scope here too.
 
 Once you've got yourself a working Python environment, you should download and extract the NPBackup sources (or clone the git). NPBackup has multiple python dependencies, which are stated in a file named `requirements.txt`.  
@@ -46,10 +51,6 @@ Example:
   - Intel: `/usr/local/bin/python3 -m pip install nuitka`
   - ARM: `/opt/homebrew/bin/python3 -m pip install nuitka`
 
-Once your Python build environment is setup, you'll need to download the c++ compiler from your system.  
-- On Windows: You may download and install Visual C++ compiler, or use Nuitka which will fetch mingw-gcc, but bear in mind that Visual C++ compiler is a better option if you want to avoid antivirus detection.
-- On Linux: You'll need to install patchelf via `apt/dnf/yum install patchelf`. You also need to install a c++ compiler, python and openssl (for sslpsk3) headers. Depending on your distro, this would be `apt/dnf/yum install gcc-c++ python-devel openssl-devel`
-
 ## Backup backend
 
 NPBackup relies on the excellent [restic](https://restic.net) backup program.  
@@ -69,9 +70,17 @@ Keep in mind that linux built executables will only work on machines with equiva
 ## Setup security
 
 NPBackup uses AES-256 keys to encrypt it's configuration. 
-When compiling your own binaries, you should definitly change the default AES key.
-Easiest way to achieve this is by launching the following:
+When compiling your own binaries, you should definitly change the default AES key and setup a custom build name.
 
+Easiest way to achieve this is by doing the following:
+Copy `npbackup/PRIVATE/audience.dist.py` to `npbackup/PRIVATE/audience.py` and update the file to reflect your custom build. If you want to name your custom build `mybuild`, your file should look like the following:
+```
+AUDIENCES = ["mybuild"]
+CURRENT_AUDIENCE = "mybuild"
+```
+Now create a directory `npbackup/PRIVATE/mybuild` where you'll copy the files from `npackup/PRIVATE/example`.
+It's now time to generate a custom AES encryption key.
+To do so, run the following:
 Example:
 - On Windows: `c:\Python313-64\python.exe -c "from cryptidy.symmetric_encryption import generate_key; print(generate_key())"`
 - On Linux: `python3 -c "from cryptidy.symmetric_encryption import generate_key; print(generate_key())"`
@@ -81,13 +90,17 @@ Example:
 
 The output of the above command should be a 32 bytes string  like `b'\xa1JP\r\xff\x11u>?V\x15\xa1\xfd\xaa&tD\xdd\xf9\xde\x07\x93\xd4\xdd\x87R\xd0eb\x10=/'`
 
-Now copy that string into the file `npbackup/PRIVATE/secret_keys.py`, which should look like:
+Now that you got a private secret key, you should update your `npbackup/PRIVATE/mybuild/_private_secret_keys.py` file which should look like:
 ```
 AES_KEY = b'\xa1JP\r\xff\x11u>?V\x15\xa1\xfd\xaa&tD\xdd\xf9\xde\x07\x93\xd4\xdd\x87R\xd0eb\x10=/'
 ```
-Also copy file `npbackup/obfuscation.py` to `npbackup/PRIVATE/_obfuscation.py`.
+You can also change the default key in file `npbackup/PRIVATE/mybuild/_obfuscation.py` to whatever string you want, eg:
+```
+KEYWORD = b"MyPrviateString"
+```
 
-When populating `PRIVATE` directory with those two files, your builds will become "private" builds as seen in version string.
+You've now successfully setup your own custom build.
+You may also change the variables in `npbackup/PRIVATE/mybuild/customization.py` to whatever fits to you, as long as you don't change the licence and author information.
 
 Note that if you plan to rotate your AES_KEY, you can setup a new key as `AES_KEY = [...]` and keep your previous key as `EARLIER_AES_KEY = [...]`. NPBackup will then migrate your old AES key to the new one when opening configuration files.
 
