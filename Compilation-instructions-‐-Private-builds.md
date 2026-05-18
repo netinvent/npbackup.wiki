@@ -31,6 +31,7 @@ Please note that Zabbix PSK support relies on sslpsk3 if you're using Python < 3
 
 You may also use a python virtual environment (eg `python -m venv npbackup/venv`) to have a python "sub interpreter" specific to npbackup, but this is out of scope here too.
 
+You may also want to update your python base programs via `python -m pip install --upgrade pip` and `python -m pip install --upgrade setuptools wheel` in order to avoid some corner issues.
 Once you've got yourself a working Python environment, you should download and extract the NPBackup sources (or clone the git). NPBackup has multiple python dependencies, which are stated in a file named `requirements.txt`.  
 You can install them all together by running `python -m pip install -r path/to/requirements.txt` (please note that `path/to/requirements.txt` would give something like `C:\path\to\requirements` on Windows)
 
