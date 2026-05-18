@@ -29,7 +29,7 @@ In order to be able to compile, you'll need to download the c++ compiler from yo
 Please note that Zabbix PSK support relies on sslpsk3 if you're using Python < 3.13. While there are pre-built binaries for 64-bit windows, it's quite a problem to build sslpsk3 for Win32. You will need to download and install OpenSSL corresponding to your bitness. Note that you should install your openssl into `C:\OpenSSL-Win32` and setup paths for openssl (eg `set LIB=C:\OpenSSL-win32\lib;%LIB%` and `set INCLUDE=C:\OpenSSL-win32\include;%INCLUDE%`). Even with those settings, compilation may fail.
 - On Linux: You'll need to install patchelf via `apt/dnf/yum install patchelf`. You also need to install a c++ compiler, python and openssl (for sslpsk3) headers. Depending on your distro, this would be `apt/dnf/yum install gcc-c++ python-devel openssl-devel`
 
-You may also use a python virtual environment (venv) to have a python "sub interpreter", but this is out of scope here too.
+You may also use a python virtual environment (eg `python -m venv npbackup/venv`) to have a python "sub interpreter" specific to npbackup, but this is out of scope here too.
 
 Once you've got yourself a working Python environment, you should download and extract the NPBackup sources (or clone the git). NPBackup has multiple python dependencies, which are stated in a file named `requirements.txt`.  
 You can install them all together by running `python -m pip install -r path/to/requirements.txt` (please note that `path/to/requirements.txt` would give something like `C:\path\to\requirements` on Windows)
@@ -41,6 +41,8 @@ Examples:
   - Intel: `/usr/local/bin/python3 -m pip install -r ~/npbackup/npbackup/requirements.txt`
   - ARM: `/opt/homebrew/bin/python3 -m pip install -r ~/npbackup/npbackup/requirements.txt`
 
+Note: If you compile for an elder Python version, installing the requirements may also need jpeg libary for building pillow, which can be installed via `apt install libjpeg-dev zlib1g-dev`
+
 You will also need to install the [Nuitka Python compiler](https://www.nuitka.net). Pre-built executables are built with the commercial version of Nuitka, which has multiple advantages over the open source version, but the latter will suffice for a working build.
 You can install the compile requirements like above by changing `requirements.txt` to `equirements-compilation.txt` or manually install nuitka with the following commands:
 
@@ -48,7 +50,7 @@ Example:
 - On Windows: `C:\python313-64\python.exe -m pip install nuitka`
 - On Linux: `python3 -m pip install nuitka`
 - On macOS:
-  - Intel: `/usr/local/bin/python3 -m pip install nuitka`
+  - Intel: `/usr/local/bin/python3 -m pip install nuitka ccache`
   - ARM: `/opt/homebrew/bin/python3 -m pip install nuitka`
 
 ## Backup backend
@@ -142,12 +144,13 @@ export TK_LIBRARY=/opt/homebrew/lib/tcl8.6
 /opt/homebrew/bin/python3 bin/compile.py --audience private
 ```
 
-If you need to compile for headless machines (arm/arm64), you can give the `--no-gui` parameter to `compile.py`.  
+If you need to compile for headless machines (arm/arm64), you can give the `build-type cli` parameter to `compile.py`.  
 
-Target binaries will be found in `BUILDS/{audience}/{platform}/{arch}/npbackup.bin` where:
-- audience is [private|public]
+Target binaries will be found in `BUILDS/npbackup-{platform}-{arch}-{build_type}-{audience}` where:
+- audience is [public|<a private audience>]
 - platform is [linux|windows|darwin][-legacy]
 - arch is [x86|x64|arm|arm64]
+- build_type is [gui|cli| viewer]
 
 ## Cross compilation
 
